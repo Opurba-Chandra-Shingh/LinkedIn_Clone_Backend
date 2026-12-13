@@ -16,11 +16,13 @@ const postSchema = new mongoose.Schema({
         type: mongoose.Schema.Types.ObjectId,
         ref: 'user'
     }],
-    Comment: [
+    comment: [
         {
             content: { type: String },
-            type: mongoose.Schema.Types.ObjectId,
-            ref: 'user'
+            user: {
+                type: mongoose.Schema.Types.ObjectId,
+                ref: "user"
+            }
         }
     ]
 }, {timestamps:true})
